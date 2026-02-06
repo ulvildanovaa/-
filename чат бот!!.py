@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from lxml import etree
 
 
-bot = telebot.TeleBot('8489303048:AAHz_Gpkqih5pU0AkFjkdlYqUx6LWwbEk3s')
+bot = telebot.TeleBot('')
 
 user_counters = {}
 
@@ -144,11 +144,13 @@ def get_text_messages(message, markup=None):
         bot.send_message(message.from_user.id, 'Задайте интересующий вас вопрос', reply_markup=markup) #Сообщение, которое отправляет бот
 
     elif message.text == "Вернуться в главное меню":
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True,
+                                           row_width=1)  # Вызов функции из библиотеки для возможности создания кнопок
         btn1 = types.KeyboardButton('Я знаю на какое направление хочу')
+        markup.row(btn1)  # Названия кнопок
         btn2 = types.KeyboardButton('Я хочу поехать в непрофильный лагерь')
         btn3 = types.KeyboardButton('Помоги мне выбрать направление')
-        markup.add(btn1, btn2, btn3)
+        markup.row(btn2, btn3)
         bot.send_message(message.chat.id, "Добро пожаловать в главное меню!", reply_markup=markup)
 
     elif message.text == 'Я знаю на какое направление хочу':
